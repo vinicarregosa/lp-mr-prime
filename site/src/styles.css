@@ -1,6 +1,6 @@
     :root {
       /* paleta da referência: azul-marinho profundo + verde-petróleo, sobre branco e cinza-gelo */
-      --navy: #00354F; --navy-d: #00263A; --green: #1E806E; --green-d: #176A5B; --mint: #8FE3C8;
+      --navy: #00354F; --navy-d: #00263A; --green: #1B76BE; --green-d: #155E99; --mint: #8AD4FF;
       --ink: #0F2230; --soft: #4A5D6A; --line: #E2E8EC; --gelo: #F3F6F8; --white: #fff;
       --display: "Plus Jakarta Sans Variable", system-ui, sans-serif;
       --text: "Inter Variable", system-ui, sans-serif;
@@ -65,6 +65,9 @@
 
     /* ============ HERO ============ */
     .hero { position: relative; isolation: isolate; min-height: 100svh; display: flex; align-items: center; overflow: hidden; background: var(--navy-d); color: #fff; padding: 112px 0 56px; }
+    /* o hero mantém a paleta anterior (verde no selo e nos botões); o resto do site usa o azul */
+    .hero { --green: #1E806E; --green-d: #176A5B; --mint: #8FE3C8; }
+    .hero .vidro h1 em, .hero .chips .i { color: #8AD4FF; }
     .hero-foto { position: absolute; inset: 0; z-index: -2; }
     .hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform-origin: 50% 50%; }
     /* aproximação lenta e contínua (vai e volta, sem salto) */
@@ -72,9 +75,8 @@
     @media (prefers-reduced-motion: no-preference) { .hero-foto img { animation: aproximar 26s ease-in-out infinite alternate; } }
     /* tom azul-marinho por cima da foto, mais forte à esquerda onde fica o texto */
     .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background:
-      linear-gradient(95deg, rgba(0, 28, 46, 0.7) 0%, rgba(0, 53, 79, 0.42) 42%, rgba(0, 70, 96, 0) 66%),
-      linear-gradient(0deg, rgba(0, 28, 46, 0.35) 0%, rgba(0, 28, 46, 0) 26%); }
-    .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(8, 84, 128, 0.1); mix-blend-mode: multiply; pointer-events: none; }
+      linear-gradient(95deg, rgba(0, 40, 64, 0.34) 0%, rgba(0, 60, 90, 0.16) 40%, rgba(0, 70, 96, 0) 62%); }
+    .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: none; pointer-events: none; }
     .hero-in { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 30vw, 400px); grid-template-areas: "texto filtro" "chips filtro"; column-gap: clamp(20px, 4vw, 60px); row-gap: 28px; align-items: center; }
     .hero-in .vidro { grid-area: texto; max-width: 580px; }
     .hero-in .chips { grid-area: chips; max-width: 600px; }
@@ -84,24 +86,28 @@
       -webkit-mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
       -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent); mask-composite: intersect; }
     .hero-frase { position: absolute; z-index: 1; top: 108px; left: calc(50% + 40px); text-align: left; font-family: var(--display); font-style: italic; font-weight: 500; font-size: clamp(1.2rem, 1.9vw, 1.7rem); line-height: 1.2; text-shadow: 0 2px 18px rgba(0, 20, 34, 0.5); }
-    .vidro { max-width: 580px; padding: clamp(24px, 3vw, 38px); border-radius: 28px; background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.3); backdrop-filter: blur(16px) saturate(1.1); box-shadow: 0 30px 60px -30px rgba(0, 10, 20, 0.6); }
+    .vidro { max-width: 580px; padding: clamp(24px, 3vw, 38px); border-radius: 28px; background: rgba(0, 45, 74, 0.5); border: 1px solid rgba(255, 255, 255, 0.35); backdrop-filter: blur(14px) saturate(1.1); box-shadow: 0 30px 60px -30px rgba(0, 10, 20, 0.45); }
     .selo { display: inline-block; padding: 8px 14px; border-radius: 999px; background: var(--green); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
     .vidro h1 { margin-top: 20px; font-weight: 500; font-size: clamp(2.2rem, 4.2vw, 3.6rem); line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; }
     .vidro h1 em { font-style: italic; color: var(--mint); }
     .sub { margin-top: 18px; font-size: clamp(1rem, 1.2vw, 1.14rem); line-height: 1.6; color: rgba(255, 255, 255, 0.9); text-wrap: pretty; }
     .acoes { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .chips li { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.3); backdrop-filter: blur(10px); font-size: 0.86rem; font-weight: 500; }
+    .chips li { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: rgba(0, 45, 74, 0.45); border: 1px solid rgba(255, 255, 255, 0.3); backdrop-filter: blur(10px); font-size: 0.86rem; font-weight: 500; }
     .chips .i { flex: none; width: 18px; height: 18px; color: var(--mint); }
     .js .vidro, .js .chips li { opacity: 0; transform: translateY(18px); animation: entra 900ms var(--ease) forwards; }
     .js .chips li:nth-child(1) { animation-delay: 380ms; } .js .chips li:nth-child(2) { animation-delay: 460ms; } .js .chips li:nth-child(3) { animation-delay: 540ms; } .js .chips li:nth-child(4) { animation-delay: 620ms; }
     .js .vidro { animation-delay: 120ms; }
+    /* legibilidade: sombra azul-marinho suave atrás das letras (halo), sem contorno */
+    .hero .selo, .hero .vidro h1, .hero .sub, .hero .chips li, .hero-frase { text-shadow: 0 1px 2px rgba(0, 25, 45, 0.55), 0 2px 14px rgba(0, 25, 45, 0.5); }
+    .hero .vidro h1 em { text-shadow: 0 1px 2px rgba(0, 25, 45, 0.7), 0 2px 16px rgba(0, 25, 45, 0.55); }
+    .hero .vidro h1, .hero .sub { font-weight: 600; }
     @keyframes entra { to { opacity: 1; transform: none; } }
     @media (max-width: 1099px) { .hero-frase { display: none; } }
     @media (max-width: 899px) {
       /* celular/tablet: selo em cima, título à esquerda e filtro à direita; o resto empilhado. O cartão de vidro some e seus itens viram itens da grade */
       .hero { align-items: flex-start; padding: 96px 0 40px; }
-      .hero::before { background: linear-gradient(180deg, rgba(0, 28, 46, 0.5) 0%, rgba(0, 40, 62, 0.58) 55%, rgba(0, 28, 46, 0.7) 100%); }
+      .hero::before { background: linear-gradient(180deg, rgba(0, 40, 64, 0.2) 0%, rgba(0, 50, 76, 0.26) 55%, rgba(0, 40, 64, 0.34) 100%); }
       .hero-in { grid-template-columns: minmax(0, 1fr) clamp(120px, 36vw, 200px); grid-template-areas: "titulo filtro" "sub sub" "acoes acoes" "chips chips"; column-gap: 6px; row-gap: 16px; align-items: center; }
       .hero-in .vidro { display: contents; }
       .hero-in .chips { max-width: none; }
@@ -150,7 +156,7 @@
     .grade-filtros { --g: 22px; margin-top: clamp(32px, 5vh, 52px); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--g); align-items: stretch; }
     .grade-filtros .pcard { flex: 0 0 calc((100% - 2 * var(--g)) / 3); min-width: 0; }
     .pcard { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 20px 40px -30px rgba(0, 53, 79, 0.55); }
-    .pcard.destaque { border-color: var(--green); box-shadow: 0 0 0 1px var(--green), 0 24px 44px -28px rgba(30, 128, 110, 0.7); }
+    .pcard.destaque { border-color: var(--green); box-shadow: 0 0 0 1px var(--green), 0 24px 44px -28px rgba(27, 118, 190, 0.7); }
     .pfaixa { display: flex; align-items: center; min-height: 66px; padding: 12px 20px; background: var(--navy); color: #fff; font-family: var(--display); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; line-height: 1.35; text-transform: uppercase; }
     .pcard.destaque .pfaixa { background: var(--green); }
     @media (min-width: 1100px) and (max-width: 1239px) { .pfaixa { min-height: 86px; } }
@@ -165,7 +171,7 @@
     .pdesc { margin-top: 8px; font-size: 0.88rem; line-height: 1.5; color: var(--soft); }
     .pitens { margin: 18px 0 24px; display: grid; gap: 12px; font-size: 0.92rem; color: #2B3B47; }
     .pitens li { display: flex; align-items: center; gap: 12px; line-height: 1.35; }
-    .pitens .i { width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: var(--green); color: #fff; stroke-width: 3; }
+    .pitens .i { width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: #1E806E; color: #fff; stroke-width: 3; }
     .pbtn { margin-top: auto; width: 100%; }
     .pcard.destaque .pbtn { background: var(--green); }
     @media (hover: hover) and (pointer: fine) { .pcard.destaque .pbtn:hover { background: var(--green-d); } .pcard { transition: transform 300ms var(--ease); } .pcard:hover { transform: translateY(-4px); } }
@@ -184,6 +190,7 @@
     .ba-handle svg { width: 28px; height: 28px; pointer-events: none; }
     .ba-handle:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
     .ba-chip { position: absolute; top: 16px; padding: 8px 15px; border-radius: 999px; background: var(--navy); color: #fff; font-family: var(--display); font-weight: 700; font-size: 0.84rem; pointer-events: none; transition: opacity 220ms var(--ease); }
+    .ba-chip.l { background: #A06A3B; }
     .ba-chip.r { background: var(--green); }
     .ba-chip.l { left: 16px; } .ba-chip.r { right: 16px; }
     .ba-note { margin-top: 16px; font-size: 0.84rem; line-height: 1.5; color: var(--soft); }
@@ -255,7 +262,7 @@
     .diag-tit { font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 600; letter-spacing: -0.015em; }
     .problemas { margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .problemas li { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; font-size: 0.9rem; font-weight: 600; line-height: 1.3; }
-    .prob-ic { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid #BFE0D8; background: #EAF6F2; color: var(--green-d); }
+    .prob-ic { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid #BFD9EE; background: #EAF3FB; color: var(--green-d); }
     .prob-ic .i { width: 18px; height: 18px; }
     .midias { margin-top: 24px; display: grid; gap: 12px; }
     .midia { padding: 16px 20px; border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 14px; background: #fff; }

@@ -14,7 +14,10 @@ export function Hero() {
     <section className="hero" id="inicio" aria-label="Início">
       <div className="hero-foto" aria-hidden="true">
         {/* React 18 só conhece fetchPriority em minúsculas como atributo HTML */}
-        <img src="/media/hero-agua.webp" alt="" width={1000} height={958} {...{ fetchpriority: 'high' }} decoding="async" />
+        <picture>
+          <source media="(max-width: 899px)" srcSet="/media/hero-agua-m.webp" />
+          <img src="/media/hero-agua.webp" alt="" width={2200} height={1228} {...{ fetchpriority: 'high' }} decoding="async" />
+        </picture>
       </div>
 
       <p className="hero-frase" aria-hidden="true">Água pura<br />de verdade!</p>

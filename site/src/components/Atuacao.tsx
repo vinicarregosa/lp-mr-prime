@@ -7,6 +7,7 @@ const LUGARES: [string, string][] = [
   ['Sítios e fazendas', 'sitios'],
   ['Empresas', 'empresas'],
   ['Indústrias', 'industrias'],
+  ['Áreas de lazer', 'lazer'],
 ];
 
 /** "Onde atuamos": faixa logo abaixo do hero, com foto de cada ambiente e faixa azul com o nome. */

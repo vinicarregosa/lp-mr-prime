@@ -15,8 +15,8 @@ export function Hero() {
       <div className="hero-foto" aria-hidden="true">
         {/* React 18 só conhece fetchPriority em minúsculas como atributo HTML */}
         <picture>
-          <source media="(max-width: 899px)" srcSet="/media/hero-agua-m.webp" />
-          <img src="/media/hero-agua.webp" alt="" width={2200} height={1228} {...{ fetchpriority: 'high' }} decoding="async" />
+          <source media="(max-width: 899px)" srcSet="/media/hero-vertical-v1.webp" />
+          <img src="/media/hero-oceano-v2.webp" alt="" width={1672} height={800} {...{ fetchpriority: 'high' }} decoding="async" />
         </picture>
       </div>
 
@@ -34,7 +34,7 @@ export function Hero() {
         </div>
 
         <div className="hero-filtro" aria-hidden="true">
-          <img src="/media/hero-filtro.webp" alt="" width={602} height={1158} decoding="async" />
+          <img src="/media/hero-filtro-mr-v2.webp" alt="" width={760} height={2000} decoding="async" />
         </div>
 
         <ul className="chips">

@@ -79,9 +79,7 @@
     .hero-in .chips { grid-area: chips; max-width: 600px; }
     /* filtro menor, solto na água: as bordas se desfazem no fundo */
     .hero-filtro { grid-area: filtro; justify-self: center; align-self: center; }
-    .hero-filtro img { display: block; width: auto; height: min(70svh, 600px); max-width: 100%; object-fit: contain;
-      -webkit-mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
-      -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent); mask-composite: intersect; }
+    .hero-filtro img { display: block; width: auto; height: min(70svh, 600px); max-width: 100%; object-fit: contain; filter: drop-shadow(0 14px 28px rgba(0, 25, 45, 0.45)); }
     .hero-frase { position: absolute; z-index: 1; top: 108px; left: calc(50% + 40px); text-align: left; font-family: var(--display); font-style: italic; font-weight: 500; font-size: clamp(1.2rem, 1.9vw, 1.7rem); line-height: 1.2; text-shadow: 0 2px 18px rgba(0, 20, 34, 0.5); }
     .vidro { max-width: 580px; padding: clamp(24px, 3vw, 38px); border-radius: 28px; background: rgba(0, 45, 74, 0.5); border: 1px solid rgba(255, 255, 255, 0.35); backdrop-filter: blur(14px) saturate(1.1); box-shadow: 0 30px 60px -30px rgba(0, 10, 20, 0.45); }
     .selo { display: inline-block; padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.4); backdrop-filter: blur(10px); color: #fff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -104,11 +102,11 @@
     @media (max-width: 899px) {
       /* celular/tablet: selo em cima, título à esquerda e filtro à direita; o resto empilhado. O cartão de vidro some e seus itens viram itens da grade */
       .hero { align-items: flex-start; padding: 96px 0 40px; }
-      .hero::before { background: linear-gradient(180deg, rgba(0, 40, 64, 0.04) 0%, rgba(0, 50, 76, 0.08) 55%, rgba(0, 40, 64, 0.12) 100%); }
-      /* cartões quase sem desfoque, para os traços brancos da água aparecerem por trás */
-      .hero .sub, .hero .chips li { backdrop-filter: blur(2px); }
-      .hero .sub { background: rgba(0, 38, 58, 0.26); }
-      .hero .chips li { background: rgba(0, 45, 74, 0.3); }
+      .hero::before { background: linear-gradient(180deg, rgba(0, 40, 64, 0.06) 0%, rgba(0, 50, 76, 0.1) 55%, rgba(0, 40, 64, 0.16) 100%); }
+      /* fundo da água é vivo: cartões mais escuros e com desfoque para o texto ler bem */
+      .hero .sub, .hero .chips li { backdrop-filter: blur(10px); }
+      .hero .sub { background: rgba(0, 40, 70, 0.4); }
+      .hero .chips li { background: rgba(0, 45, 80, 0.4); }
       .hero-in { grid-template-columns: minmax(0, 1fr) clamp(120px, 36vw, 200px); grid-template-areas: "titulo filtro" "sub sub" "acoes acoes" "chips chips"; column-gap: 6px; row-gap: 16px; align-items: center; }
       .hero-in .vidro { display: contents; }
       .hero-in .chips { max-width: none; }
@@ -117,7 +115,7 @@
       .sub { grid-area: sub; margin-top: 0; padding: 18px 20px; border-radius: 20px; background: rgba(0, 38, 58, 0.34); border: 1px solid rgba(255, 255, 255, 0.3); backdrop-filter: blur(12px) saturate(1.1); box-shadow: 0 20px 40px -26px rgba(0, 10, 20, 0.6); }
       .acoes { grid-area: acoes; margin-top: 0; }
       .hero-filtro { margin-right: -6px; }
-      .hero-filtro img { width: 100%; height: auto; max-height: none; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%); -webkit-mask-composite: initial; mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%); mask-composite: initial; }
+      .hero-filtro img { width: 100%; height: auto; max-height: none; }
       .hero-frase { display: none; }
       .acoes .btn { flex: 1 1 100%; }
     }
@@ -312,14 +310,14 @@
       .hero { padding: 88px 0 32px; }
       .hero-in { gap: 16px; }
       .selo { padding: 8px 14px; font-size: 0.66rem; letter-spacing: 0.1em; }
-      .vidro h1 { font-size: clamp(1.7rem, 7.6vw, 2.2rem); line-height: 1.08; }
+      .vidro h1 { font-size: clamp(2rem, 9vw, 2.6rem); line-height: 1.06; }
       .vidro h1 .h1-sub { margin-top: 8px; font-size: 0.5em; }
       .sub { font-size: 1rem; line-height: 1.55; }
       .acoes { gap: 10px; }
       .btn { min-height: 50px; padding: 0 20px; font-size: 0.97rem; border-radius: 12px; }
       /* um destaque por linha: cada frase cabe em 1–2 linhas e todos ficam com a mesma proporção */
       .chips { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-      .chips li { min-height: 52px; padding: 12px 16px; font-size: 0.92rem; line-height: 1.35; gap: 12px; border-radius: 14px; background: rgba(0, 38, 58, 0.34); }
+      .chips li { min-height: 52px; padding: 12px 16px; font-size: 0.92rem; line-height: 1.35; gap: 12px; border-radius: 14px; background: rgba(0, 45, 80, 0.4); }
 
       .sec { padding: 56px 0; }
       .tag { margin-bottom: 12px; font-size: 0.7rem; }

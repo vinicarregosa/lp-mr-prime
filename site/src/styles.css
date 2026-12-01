@@ -158,12 +158,11 @@
     .grade-filtros { --g: 22px; margin-top: clamp(32px, 5vh, 52px); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--g); align-items: stretch; }
     .grade-filtros .pcard { flex: 0 0 calc((100% - 2 * var(--g)) / 3); min-width: 0; }
     .pcard { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 20px 40px -30px rgba(0, 53, 79, 0.55); }
-    .pcard.destaque { border-color: var(--green); box-shadow: 0 0 0 1px var(--green), 0 24px 44px -28px rgba(27, 118, 190, 0.7); }
     .pfaixa { display: flex; align-items: center; min-height: 66px; padding: 12px 20px; background: var(--navy); color: #fff; font-family: var(--display); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; line-height: 1.35; text-transform: uppercase; }
-    .pcard.destaque .pfaixa { background: var(--green); }
     @media (min-width: 1100px) and (max-width: 1239px) { .pfaixa { min-height: 86px; } }
-    .pfoto { position: relative; height: 290px; overflow: hidden; background: #EEF2F4; border-bottom: 1px solid var(--line); }
-    .pfoto::before { content: ""; position: absolute; inset: -18%; background: var(--img) center / cover; filter: blur(22px) saturate(1.05); opacity: 0.85; }
+    /* fundo de água (duas fotos, alternadas entre os cartões) */
+    .pfoto { position: relative; height: 290px; overflow: hidden; background: #0B5FA8 url(/media/fundo-modelos-a.webp) center / cover no-repeat; border-bottom: 1px solid var(--line); }
+    .grade-filtros .pcard:nth-child(even) .pfoto { background-image: url(/media/fundo-modelos-b.webp); }
     .pfoto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
     /* mais de uma foto: lado a lado, cada uma numa metade */
     .pfoto.multi { display: flex; justify-content: center; align-items: flex-end; gap: 8px; padding: 10px 10px 0; }
@@ -175,8 +174,7 @@
     .pitens li { display: flex; align-items: center; gap: 12px; line-height: 1.35; }
     .pitens .i { width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: #1E806E; color: #fff; stroke-width: 3; }
     .pbtn { margin-top: auto; width: 100%; }
-    .pcard.destaque .pbtn { background: var(--green); }
-    @media (hover: hover) and (pointer: fine) { .pcard.destaque .pbtn:hover { background: var(--green-d); } .pcard { transition: transform 300ms var(--ease); } .pcard:hover { transform: translateY(-4px); } }
+    @media (hover: hover) and (pointer: fine) { .pcard { transition: transform 300ms var(--ease); } .pcard:hover { transform: translateY(-4px); } }
     .fila-cta { margin-top: clamp(36px, 6vh, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 24px; text-align: center; }
     .fila-cta p { font-family: var(--display); font-size: 1.15rem; font-weight: 600; }
 
@@ -266,6 +264,7 @@
     .diag-foto img { width: 100%; height: auto; aspect-ratio: 4 / 3.6; object-fit: cover; }
     .diag-tit { font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 600; letter-spacing: -0.015em; }
     .problemas { margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .problemas li:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .problemas li { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; font-size: 0.9rem; font-weight: 600; line-height: 1.3; }
     .prob-ic { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid #BFD9EE; background: #EAF3FB; color: var(--green-d); }
     .prob-ic .i { width: 18px; height: 18px; }

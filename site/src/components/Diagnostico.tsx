@@ -3,19 +3,19 @@ import { FxUp } from './Reveal';
 
 // Só o que consta nos materiais do dono (folhetos dos filtros e cartuchos).
 const PROBLEMAS: [NomeIcone, string][] = [
-  ['gota', 'Cor, cheiro e gosto ruim'],
+  ['gota', 'Cheiro, cor e sabor'],
   ['frasco', 'Ferro e manganês'],
-  ['escudo', 'Metais pesados'],
   ['ondas', 'Sólidos em suspensão'],
   ['camadas', 'Dureza (cálcio e magnésio)'],
-  ['medidor', 'Nitratos'],
-  ['bicho', 'Vírus e bactérias'],
+  ['medidor', 'Nitrito e Nitrato'],
+  ['bicho', 'Vírus, bactérias e coliformes'],
+  ['escudo', 'Remove vários tipos de metais pesados'],
 ];
 
 const MIDIAS: [string, string][] = [
-  ['Zeólita', 'Auxilia na remoção de ferro e manganês'],
-  ['Carvão ativado', 'Reduz odores e gostos indesejáveis'],
-  ['Resina catiônica', 'Reforço contra a dureza da água'],
+  ['Resina Aniônica', 'Reduz nitratos e outros sais dissolvidos'],
+  ['Resina mista', 'Polimento final, remove íons residuais'],
+  ['Zeólita natural', 'Auxilia na remoção de ferro e manganês'],
 ];
 
 export function Diagnostico() {

@@ -59,7 +59,7 @@ export const FILTROS: Filtro[] = [
     modelo: 'MR Compact 2714', faixa: 'Estágio final no tratamento de água para cozinha', titulo: 'MR Compact 2714',
     descricao: 'Estágio final no tratamento de água para cozinha.',
     imagem: '/media/prod-2714.webp',
-    itens: ['Filtragem em três etapas', '1 kg e 200 g de carvão ativado de casca de coco de babaçu', 'Água mais pura na cozinha', 'Instalação e suporte técnico garantido'],
+    itens: ['Filtragem em três etapas', '800 g de carvão ativado de casca de coco de babaçu', 'Água mais pura na cozinha', 'Instalação e suporte técnico garantido'],
   },
 ];
 
